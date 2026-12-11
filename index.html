@@ -155,19 +155,19 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .gra-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.gra-btn:active{transform:scale(.97)}
 .gra-btn.selected{background:var(--accent);border-color:var(--accent);color:#fff}
 
-/* ═══ NC TYPES — c/d/t colour system — Atelier PAO: pictos en vedette ═══ */
+/* ═══ NC TYPES — c/d/t colour system — aligned to NC PRINT ═══ */
 .nc-type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
-.nc-type-btn{padding:12px 8px 10px;text-align:center;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);color:var(--text);cursor:pointer;position:relative;transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
+.nc-type-btn{padding:12px 8px 10px;text-align:center;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;border-width:1.5px;border-color:var(--line);background:var(--surface);border-style:solid;border-radius:var(--r-md);color:var(--text);cursor:pointer;min-height:44px;transition:border-color .15s var(--ease),background-color .15s var(--ease),color .15s var(--ease)}
 .nc-type-btn{--pbg:var(--surface)}
-.nc-type-btn .nc-picto-wrap{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 10%,#fff);transition:background .2s var(--ease)}
-.nc-type-btn .nc-picto{width:28px;height:28px;flex-shrink:0;transition:color .15s var(--ease);color:var(--c)}
-.nc-type-btn .nc-label{font-size:11px;font-weight:500;color:var(--text2);line-height:1.25}
-.nc-type-btn .check{display:none;position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-size:9px}
-.nc-type-btn.selected .check{display:flex;color:var(--c)}
-@media(hover:hover){.nc-type-btn:not(.selected):hover{border-color:var(--c);box-shadow:0 0 0 1px var(--c);--pbg:color-mix(in srgb,var(--c) 12%,#fff)}.nc-type-btn:not(.selected):hover .nc-picto-wrap{background:color-mix(in srgb,var(--c) 18%,#fff)}}
-.nc-type-btn.selected{--f:color-mix(in srgb,var(--c) 64%,#000);border-color:var(--f);background:var(--f);color:#fff;--pbg:var(--f);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.nc-type-btn .nc-picto-wrap{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 10%,#fff);transition:background-color .2s var(--ease)}
+.nc-type-btn .pic{width:26px;height:26px;transition:color .15s var(--ease);color:var(--c)}
+.nc-type-btn .nc-label{font-size:12px;font-weight:500;color:var(--text2);line-height:1.25}
+.nc-type-btn .check{display:none;position:absolute;top:6px;right:6px}
+.nc-type-btn.selected .check{display:block}
+@media(hover:hover){.nc-type-btn:not(.selected):hover{--h:color-mix(in srgb,var(--c) 12%,#fff);border-color:var(--c);background:var(--h);color:var(--d);--pbg:var(--h);box-shadow:0 0 0 1px var(--c)}.nc-type-btn:not(.selected):hover .nc-picto-wrap{background:color-mix(in srgb,var(--c) 18%,#fff)}}
+.nc-type-btn.selected{--f:color-mix(in srgb,var(--c) 64%,#000);border-color:var(--f);background:var(--f);color:#fff;--pbg:var(--f);box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .nc-type-btn.selected .nc-picto-wrap{background:rgba(255,255,255,.2)}
-.nc-type-btn.selected .nc-picto{color:#fff}
+.nc-type-btn.selected .pic{color:#fff}
 .nc-type-btn.selected .nc-label{color:#fff}
 .nc-type-btn:not(.selected):active{background:var(--surface2)}
 
@@ -235,7 +235,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   box-shadow:0 1px 2px rgba(0,0,0,.03)
 }
 .nc-card-picto{display:flex;align-items:center;justify-content:center;width:52px;background:color-mix(in srgb,var(--nc-c,var(--accent)) 8%,var(--surface));border-right:1px solid var(--line);border-radius:var(--r-lg) 0 0 var(--r-lg)}
-.nc-card-picto .nc-picto{color:var(--nc-c,var(--accent));width:28px;height:28px}
+.nc-card-picto .pic{color:var(--nc-c,var(--accent));width:28px;height:28px}
 .nc-card-content{padding:12px 14px 10px}
 .nc-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.06);border-color:var(--line2)}
 .nc-card:active{transform:translateY(-1px) scale(.995);transition-duration:.1s}
@@ -371,7 +371,7 @@ path.sl.on{stroke-width:34}
 /* ═══ RESPONSIVE ═══ */
 @media(max-width:500px){
   .field-row{grid-template-columns:1fr}
-  .nc-type-grid{grid-template-columns:1fr 1fr}.nc-type-btn{padding:10px 6px 8px;gap:4px}.nc-type-btn .nc-picto-wrap{width:34px;height:34px;border-radius:8px}.nc-type-btn .nc-picto{width:22px;height:22px}.nc-type-btn .nc-label{font-size:10px}
+  .nc-type-grid{grid-template-columns:1fr 1fr}.nc-type-btn{padding:10px 6px 8px;gap:4px}.nc-type-btn .nc-picto-wrap{width:34px;height:34px;border-radius:8px}.nc-type-btn .pic{width:22px;height:22px}.nc-type-btn .nc-label{font-size:10px}
   .nc-card-picto{width:44px}
   .gra-grid{grid-template-columns:1fr 1fr}
   .kpi-row{flex-direction:column}
@@ -628,20 +628,20 @@ const ICONS={
 
 /* ═══ PICTOS — 64×64 illustrations for NC types ═══ */
 const PICTOS=[
-  /* 0 Manque d'info */ '<rect x="14" y="8" width="36" height="48" rx="4" fill="none" stroke-width="2.5"/><line x1="22" y1="20" x2="42" y2="20" stroke-width="2"/><line x1="22" y1="28" x2="42" y2="28" stroke-width="2"/><line x1="22" y1="36" x2="34" y2="36" stroke-width="2"/><circle cx="32" cy="48" r="3" fill="none" stroke-width="2"/>',
-  /* 1 Info non claire */ '<path d="M8 50l24-24 24 24z" fill="none" stroke-width="2.5" stroke-linejoin="round"/><line x1="32" y1="30" x2="32" y2="40" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="45" r="1.5"/>',
-  /* 2 Incoh. matière */ '<path d="M12 24l20-14 20 14" fill="none" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 36l20 14 20-14" fill="none" stroke-width="2.5" stroke-linejoin="round"/><line x1="32" y1="10" x2="32" y2="54" stroke-width="1.5" stroke-dasharray="3 3"/>',
-  /* 3 Fond perdu */ '<rect x="12" y="12" width="40" height="40" rx="2" fill="none" stroke-width="2.5"/><rect x="18" y="18" width="28" height="28" rx="1" fill="none" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="6" y1="12" x2="12" y2="12" stroke-width="1.5"/><line x1="12" y1="6" x2="12" y2="12" stroke-width="1.5"/><line x1="52" y1="12" x2="58" y2="12" stroke-width="1.5"/><line x1="52" y1="6" x2="52" y2="12" stroke-width="1.5"/><line x1="6" y1="52" x2="12" y2="52" stroke-width="1.5"/><line x1="12" y1="52" x2="12" y2="58" stroke-width="1.5"/><line x1="52" y1="52" x2="58" y2="52" stroke-width="1.5"/><line x1="52" y1="52" x2="52" y2="58" stroke-width="1.5"/>',
-  /* 4 Typo non vec. */ '<text x="12" y="44" font-size="36" font-weight="700" font-family="serif" fill="none" stroke-width="2">Aa</text><circle cx="50" cy="18" r="8" fill="none" stroke-width="2"/><line x1="44" y1="24" x2="56" y2="12" stroke-width="2"/>',
-  /* 5 Job plateforme */ '<rect x="8" y="12" width="48" height="32" rx="3" fill="none" stroke-width="2.5"/><line x1="8" y1="22" x2="56" y2="22" stroke-width="2"/><polyline points="28 32 32 28 36 32" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="32" y1="28" x2="32" y2="40" stroke-width="2" stroke-linecap="round"/>',
-  /* 6 Délai */ '<circle cx="32" cy="32" r="22" fill="none" stroke-width="2.5"/><polyline points="32 18 32 32 42 38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
-  /* 7 Manque fichiers */ '<path d="M50 28V16a2 2 0 00-2-2H22l-6-6H8a2 2 0 00-2 2v44a2 2 0 002 2h40a2 2 0 002-2V36" fill="none" stroke-width="2.5"/><line x1="42" y1="22" x2="58" y2="22" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="14" x2="50" y2="30" stroke-width="2" stroke-linecap="round"/>',
-  /* 8 Format incorrect */ '<polyline points="20 8 44 8 44 56 20 56 20 8" fill="none" stroke-width="2.5"/><path d="M10 18h8M46 18h8M10 46h8M46 46h8" stroke-width="2" stroke-linecap="round"/><line x1="28" y1="24" x2="40" y2="40" stroke-width="2.5" stroke-linecap="round"/><line x1="40" y1="24" x2="28" y2="40" stroke-width="2.5" stroke-linecap="round"/>',
-  /* 9 Pixellisé */ '<rect x="8" y="8" width="14" height="14" rx="1"/><rect x="25" y="8" width="14" height="14" rx="1"/><rect x="42" y="8" width="14" height="14" rx="1"/><rect x="8" y="25" width="14" height="14" rx="1"/><rect x="25" y="25" width="14" height="14" rx="1"/><rect x="8" y="42" width="14" height="14" rx="1"/><circle cx="49" cy="32" r="4" fill="none" stroke-width="2"/><circle cx="49" cy="49" r="4" fill="none" stroke-width="2"/><circle cx="32" cy="49" r="4" fill="none" stroke-width="2"/>',
-  /* 10 Autre */ '<circle cx="16" cy="32" r="5" fill="none" stroke-width="2.5"/><circle cx="32" cy="32" r="5" fill="none" stroke-width="2.5"/><circle cx="48" cy="32" r="5" fill="none" stroke-width="2.5"/>'
+  /* 0 Manque d'info */ '<rect x="14" y="6" width="36" height="52" rx="3"/><line x1="24" y1="20" x2="40" y2="20"/><line x1="24" y1="28" x2="40" y2="28"/><line x1="24" y1="36" x2="34" y2="36"/><path d="M28 46c0-4 8-5 8-9a4 4 0 00-8 0"/><line x1="32" y1="52" x2="32.01" y2="52"/>',
+  /* 1 Info non claire */ '<path d="M8 52L32 12l24 40z" stroke-linejoin="round"/><line x1="32" y1="28" x2="32" y2="38"/><line x1="32" y1="44" x2="32.01" y2="44"/>',
+  /* 2 Incoh. matière */ '<rect x="6" y="6" width="26" height="26" rx="3"/><rect x="32" y="32" width="26" height="26" rx="3"/><line x1="40" y1="14" x2="52" y2="14"/><line x1="46" y1="8" x2="46" y2="20"/><path d="M14 40l8 8m0-8l-8 8"/>',
+  /* 3 Fond perdu */ '<rect x="16" y="16" width="32" height="32" rx="2"/><path d="M8 16h4M16 8v4M52 16h4M48 8v4M8 48h4M16 52v4M52 48h4M48 52v4"/>',
+  /* 4 Typo non vec. */ '<path d="M18 18h28M32 18v28"/><line x1="22" y1="46" x2="42" y2="46"/><circle cx="50" cy="14" r="8"/><line x1="44" y1="20" x2="56" y2="8"/>',
+  /* 5 Job plateforme */ '<rect x="8" y="14" width="48" height="32" rx="3"/><line x1="8" y1="24" x2="56" y2="24"/><polyline points="26 36 32 30 38 36"/><line x1="32" y1="30" x2="32" y2="42"/>',
+  /* 6 Délai */ '<circle cx="32" cy="32" r="22"/><polyline points="32 18 32 32 42 38"/>',
+  /* 7 Manque fichiers */ '<path d="M6 54V14a2 2 0 012-2h14l4-4h20a2 2 0 012 2v12"/><line x1="42" y1="28" x2="56" y2="28"/><line x1="49" y1="21" x2="49" y2="35"/>',
+  /* 8 Format incorrect */ '<rect x="16" y="8" width="32" height="48" rx="3"/><path d="M26 28l12 12M38 28L26 40"/>',
+  /* 9 Pixellisé */ '<rect x="8" y="8" width="14" height="14" rx="1"/><rect x="25" y="8" width="14" height="14" rx="1"/><rect x="42" y="8" width="14" height="14" rx="1"/><rect x="8" y="25" width="14" height="14" rx="1"/><rect x="25" y="25" width="14" height="14" rx="1"/><rect x="8" y="42" width="14" height="14" rx="1"/><rect x="42" y="25" width="6" height="6" rx="1"/><rect x="25" y="42" width="6" height="6" rx="1"/>',
+  /* 10 Autre */ '<circle cx="16" cy="32" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="48" cy="32" r="4"/>'
 ];
 
-function pic(i,size){size=size||24;return`<svg class="nc-picto" viewBox="0 0 64 64" width="${size}" height="${size}" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${PICTOS[i]||''}</svg>`}
+function pic(i,size){size=size||28;return`<svg class="ic pic" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PICTOS[i]||''}</svg>`}
 function ic(name,size){size=size||16;const p=ICONS[name];if(!p)return'';return`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`}
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function opt(arr,sel){return arr.map(v=>`<option${v===sel?' selected':''}>${esc(v)}</option>`).join('')}
