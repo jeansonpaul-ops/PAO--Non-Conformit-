@@ -24,7 +24,7 @@
   /* Sémantique */
   --danger:#b3261e;--danger-soft:#fbeceb;--success:#1e7a46;
   /* Rayons */
-  --r-lg:8px;--r-md:6px;--r-sm:4px;
+  --r-lg:10px;--r-md:8px;--r-sm:4px;
   /* Easing */
   --ease:cubic-bezier(.22,1,.36,1);
   /* Typo */
@@ -40,7 +40,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .banner.bottom{bottom:0;background:var(--danger-soft);color:var(--danger);border-top:1px solid rgba(179,38,30,.12)}
 
 /* ═══ LOGIN ═══ */
-.login-screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--bg)}
+.login-screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--bg);position:relative;overflow:hidden}
+.login-screen::before{content:'';position:absolute;top:-40%;right:-20%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(26,140,91,.06) 0%,transparent 70%);pointer-events:none}
+.login-screen::after{content:'';position:absolute;bottom:-30%;left:-15%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(14,127,166,.05) 0%,transparent 70%);pointer-events:none}
+.login-brand,.login-box{position:relative;z-index:1}
 .login-brand{display:flex;flex-direction:column;align-items:center;margin-bottom:32px}
 .logo{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),var(--blue));border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:500;font-size:16px;color:#fff;margin-bottom:12px;box-shadow:0 4px 12px rgba(26,140,91,.25)}
 .login-brand h1{font-size:20px;font-weight:600}.login-brand p{color:var(--text2);font-size:14px;margin-top:4px}
@@ -62,7 +65,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 /* ═══ APP SHELL ═══ */
 .app{display:none}.app.visible{display:block}
 /* Topbar — gradient vert→teal→bleu */
-.topbar{background:var(--surface);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;position:relative}
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .topbar::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--teal) 55%,var(--blue))}
 .topbar-left{display:flex;align-items:center;gap:10px}
 .topbar-logo{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--blue));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:500;font-size:11px;color:#fff}
@@ -152,18 +155,20 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .gra-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.gra-btn:active{transform:scale(.97)}
 .gra-btn.selected{background:var(--accent);border-color:var(--accent);color:#fff}
 
-/* ═══ NC TYPES — c/d/t colour system ═══ */
-.nc-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.nc-type-btn{padding:8px 12px;text-align:left;line-height:1.3;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-md);color:var(--text);cursor:pointer;min-height:44px;transition:border-color .15s var(--ease),background-color .15s var(--ease),color .15s var(--ease)}
+/* ═══ NC TYPES — c/d/t colour system — Atelier PAO: pictos en vedette ═══ */
+.nc-type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.nc-type-btn{padding:12px 8px 10px;text-align:center;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);color:var(--text);cursor:pointer;position:relative;transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
 .nc-type-btn{--pbg:var(--surface)}
-.nc-type-btn .nc-picto{width:24px;height:24px;flex-shrink:0;transition:color .15s var(--ease)}
-.nc-type-btn .nc-picto{color:var(--c)}
-.nc-type-btn .nc-label{flex:1}
-.nc-type-btn .check{display:none}
-.nc-type-btn.selected .check{display:block}
-@media(hover:hover){.nc-type-btn:not(.selected):hover{--h:color-mix(in srgb,var(--c) 12%,#fff);border-color:var(--c);background:var(--h);color:var(--d);--pbg:var(--h);box-shadow:0 0 0 1px var(--c)}}
-.nc-type-btn.selected{--f:color-mix(in srgb,var(--c) 64%,#000);border-color:var(--f);background:var(--f);color:#fff;--pbg:var(--f);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.nc-type-btn .nc-picto-wrap{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 10%,#fff);transition:background .2s var(--ease)}
+.nc-type-btn .nc-picto{width:28px;height:28px;flex-shrink:0;transition:color .15s var(--ease);color:var(--c)}
+.nc-type-btn .nc-label{font-size:11px;font-weight:500;color:var(--text2);line-height:1.25}
+.nc-type-btn .check{display:none;position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-size:9px}
+.nc-type-btn.selected .check{display:flex;color:var(--c)}
+@media(hover:hover){.nc-type-btn:not(.selected):hover{border-color:var(--c);box-shadow:0 0 0 1px var(--c);--pbg:color-mix(in srgb,var(--c) 12%,#fff)}.nc-type-btn:not(.selected):hover .nc-picto-wrap{background:color-mix(in srgb,var(--c) 18%,#fff)}}
+.nc-type-btn.selected{--f:color-mix(in srgb,var(--c) 64%,#000);border-color:var(--f);background:var(--f);color:#fff;--pbg:var(--f);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.nc-type-btn.selected .nc-picto-wrap{background:rgba(255,255,255,.2)}
 .nc-type-btn.selected .nc-picto{color:#fff}
+.nc-type-btn.selected .nc-label{color:#fff}
 .nc-type-btn:not(.selected):active{background:var(--surface2)}
 
 .other-field{margin-bottom:20px;overflow:hidden;max-height:0;transition:max-height .25s var(--ease),margin .25s var(--ease)}
@@ -224,23 +229,20 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .nc-card{
   position:relative;overflow:hidden;
   background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-lg);padding:14px 16px 12px;cursor:pointer;
+  border-radius:var(--r-lg);padding:0;cursor:pointer;
+  display:grid;grid-template-columns:auto 1fr;
   transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .2s;
   box-shadow:0 1px 2px rgba(0,0,0,.03)
 }
-.nc-card::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
-  background:linear-gradient(180deg,var(--accent),var(--teal));
-  border-radius:var(--r-lg) 0 0 var(--r-lg);z-index:2;
-  transition:width .3s var(--ease)
-}
-.nc-card:hover::before{width:4px}
+.nc-card-picto{display:flex;align-items:center;justify-content:center;width:52px;background:color-mix(in srgb,var(--nc-c,var(--accent)) 8%,var(--surface));border-right:1px solid var(--line);border-radius:var(--r-lg) 0 0 var(--r-lg)}
+.nc-card-picto .nc-picto{color:var(--nc-c,var(--accent));width:28px;height:28px}
+.nc-card-content{padding:12px 14px 10px}
 .nc-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.06);border-color:var(--line2)}
 .nc-card:active{transform:translateY(-1px) scale(.995);transition-duration:.1s}
-.nc-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;position:relative;z-index:2}
+.nc-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .nc-card-ref{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--accent)}
 .nc-card-date{font-size:12px;color:var(--text3);font-family:var(--mono)}
-.nc-card-body{position:relative;z-index:2}
+.nc-card-body{}
 .nc-card-type{font-size:14px;font-weight:500;margin-bottom:6px}
 .nc-card-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}
 .nc-card-client{color:var(--text2)}
@@ -369,7 +371,8 @@ path.sl.on{stroke-width:34}
 /* ═══ RESPONSIVE ═══ */
 @media(max-width:500px){
   .field-row{grid-template-columns:1fr}
-  .nc-type-grid{grid-template-columns:1fr 1fr}.nc-type-btn{padding:6px 8px;font-size:11px;gap:6px}.nc-type-btn .nc-picto{width:18px;height:18px}
+  .nc-type-grid{grid-template-columns:1fr 1fr}.nc-type-btn{padding:10px 6px 8px;gap:4px}.nc-type-btn .nc-picto-wrap{width:34px;height:34px;border-radius:8px}.nc-type-btn .nc-picto{width:22px;height:22px}.nc-type-btn .nc-label{font-size:10px}
+  .nc-card-picto{width:44px}
   .gra-grid{grid-template-columns:1fr 1fr}
   .kpi-row{flex-direction:column}
   .bar-label{width:100px;min-width:80px;font-size:11px}
@@ -682,6 +685,7 @@ let ncData=[],currentUser=localStorage.getItem('lv_nc_user')||'',selTypes=[],sel
 
 /* ═══ TYPE HELPERS ═══ */
 function typeColor(l){const t=NC_TYPES.find(x=>x.label===l||(l&&l.startsWith('Autre')&&x.label==='Autre'));return t||NC_TYPES[NC_TYPES.length-1]}
+function typeIdx(l){const i=NC_TYPES.findIndex(x=>x.label===l||(l&&l.startsWith('Autre')&&x.label==='Autre'));return i>=0?i:NC_TYPES.length-1}
 function typeTags(types){if(!types||!types.length)return'';return types.map(t=>{const c=typeColor(t);return`<span class="tt" style="background:${c.t};color:${c.c};border:1px solid ${c.c}22">${esc(t)}</span>`}).join('')}
 
 /* ═══ COMBO BOX (from NC Print) ═══ */
@@ -768,7 +772,7 @@ function buildForm(){
 
   // Type grid
   const tg=document.getElementById('typeGrid');
-  tg.innerHTML=NC_TYPES.map((t,i)=>`<button type="button" class="nc-type-btn" style="--c:${t.c};--d:${t.d};--t:${t.t};--pbg:${t.t}" aria-pressed="false" onclick="toggleType(this,${i})">${pic(i,24)}<span class="nc-label">${esc(t.label)}</span><span class="check">${ic('check',16)}</span></button>`).join('');
+  tg.innerHTML=NC_TYPES.map((t,i)=>`<button type="button" class="nc-type-btn" style="--c:${t.c};--d:${t.d};--t:${t.t};--pbg:${t.t}" aria-pressed="false" onclick="toggleType(this,${i})"><span class="nc-picto-wrap">${pic(i,28)}</span><span class="nc-label">${esc(t.label)}</span><span class="check">${ic('check',14)}</span></button>`).join('');
 
   // Gravité
   const gr=document.getElementById('gravRow');
@@ -926,11 +930,15 @@ function renderList(){
     if(n.gravite)badges+=`<span class="badge-grav badge-grav--${gc}"><span class="grav-dot"></span>${esc(n.gravite)}</span>`;
     if(n.supports&&n.supports.length)badges+=`<span class="badge-supports">${n.supports.length} support(s)</span>`;
     if(n.timeLost)badges+=`<span class="badge-time">${n.timeLost} min</span>`;
-    return`<div class="nc-card" style="--nc-color:${typeColor(types[0]).c}" onclick="showDetail(${n.id})">
-      <div class="nc-card-top"><span class="nc-card-ref">${esc(n.ref)}</span><span class="nc-card-date">${dateStr}</span></div>
-      <div class="nc-card-body"><div class="nc-card-type">${typeTags(types)}</div>
-      <div class="nc-card-meta">${n.commercial?`<span class="nc-card-client">${esc(n.commercial)}</span>`:''}${n.client?` · <span class="nc-card-client">${esc(n.client)}</span>`:''}${n.job?`<span class="nc-card-job">${esc(n.job)}</span>`:''}</div>
-      ${badges?`<div class="nc-card-badges">${badges}</div>`:''}</div>
+    const tc=typeColor(types[0]);
+    return`<div class="nc-card" style="--nc-c:${tc.c}" onclick="showDetail(${n.id})">
+      <div class="nc-card-picto">${pic(typeIdx(types[0]),28)}</div>
+      <div class="nc-card-content">
+        <div class="nc-card-top"><span class="nc-card-ref">${esc(n.ref)}</span><span class="nc-card-date">${dateStr}</span></div>
+        <div class="nc-card-body"><div class="nc-card-type">${typeTags(types)}</div>
+        <div class="nc-card-meta">${n.commercial?`<span class="nc-card-client">${esc(n.commercial)}</span>`:''}${n.client?` · <span class="nc-card-client">${esc(n.client)}</span>`:''}${n.job?`<span class="nc-card-job">${esc(n.job)}</span>`:''}</div>
+        ${badges?`<div class="nc-card-badges">${badges}</div>`:''}</div>
+      </div>
     </div>`}).join('');
 }
 
